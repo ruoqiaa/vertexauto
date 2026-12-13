@@ -11,17 +11,34 @@
 
   <link rel="stylesheet" href="style.css">
 
-  <!-- Google Ads Tracking + Website Call Tracking -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18383663633"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'AW-18383663633');
-    gtag('config', 'AW-18383663633/r68TCIHBuLwdEJHkgb5E', {
-      'phone_conversion_number': '07354 386363'
-    });
-  </script>
+  
+
+<!-- Google Ads Tracking + Website Call Tracking -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18383663633"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18383663633');
+  gtag('config', 'AW-18383663633/r68TCIHBuLwdEJHkgb5E', {
+    'phone_conversion_number': '07354 386363',
+    'phone_conversion_callback': function(formatted_number, mobile_number) {
+      function updatePhoneLinks() {
+        document.querySelectorAll('a[href^="tel:"]').forEach(function(link) {
+          link.href = 'tel:' + mobile_number;
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', updatePhoneLinks);
+      } else {
+        updatePhoneLinks();
+      }
+    }
+  });
+</script>
+
+
 </head>
 
 <body>
